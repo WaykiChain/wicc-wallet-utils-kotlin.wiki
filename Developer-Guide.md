@@ -28,7 +28,7 @@ For application developers, E.g. Exchange backend developers, it can be quite tr
   * transferring WICC coins to any target address
   * invocation of some contract by its address (E.g. contract issued token transferring)
 
-Because this JDK relies on a open-source C++ based ECDSA encryption library, one must start one's Java application as follows:
+Because this JDK relies on a open-source C++ based secp256k1 ECDSA signing/verification library, one must start one's Java application as follows:
    `java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar`
 
 ## Build the project
@@ -37,3 +37,7 @@ Usually application developers do *not* need to build the project for themselves
 <p>
 
 If you truly want to modify the SDK source code and build it locally for your own usage, you can use a Java/Kotlin IDE like Eclipse or IntelliJ for code editing and graldew for build: `./gradlew build`
+
+## Reference Projects:
+* https://github.com/bitcoinj/bitcoinj
+* https://github.com/bitcoin-core/secp256k1
