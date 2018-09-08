@@ -28,9 +28,12 @@ For application developers, E.g. Exchange backend developers, it can be quite tr
   * transferring WICC coins to any target address
   * invocation of some contract by its address (E.g. contract issued token transferring)
 
-In order to utilize the SDK, one must start one's Java application as follows:
-  `java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar`
+Because this JDK relies on a open-source C++ based ECDSA encryption library, one must start one's Java application as follows:
+   `java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar`
 
 ## Build the project
 <a name="build"/>
 Usually application developers do *not* need to build the project for themselves since this repo. already hosts a binary release for your download. It is also encouraged for open-source community developers to raise issues or feature requests for further improvement of this SDK for betterment of wider community and use cases.
+<p>
+
+If you truly want to modify the SDK source code and build it locally for your own usage, you can use a Java/Kotlin IDE like Eclipse or IntelliJ for code editing and graldew for build: `./gradlew build`
