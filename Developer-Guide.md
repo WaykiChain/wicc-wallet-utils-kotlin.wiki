@@ -18,7 +18,7 @@
 |Address | A 34-char string with a head character of w for testnet or W for mainnet is a representation of one's address for sending/receiving WICC coins/tokens or even invoking contracts. It can be mutually reversed with a 20-byte public-key hash value|
 |RegId| In WaykiChain's blockchain protocol, each key must be registered with the minder nodes in order to get a RegId (a combination of block height and index) before the key can do any value transfer. But a key can receive coin transfer before registering with the network|
 |gas fees| In order to let miners add your transaction into a block, you need to provide with a certain amount of fees with the transaction. Usually it can be 0.0001 WICC coins. Only in a heavy and/or somewhat congested traffic, you might want to increase the gas fee to a higher value to prioritize your transactions amongst those of others|
-|block height| Usually it is the current longest block size. In this SDK, many functions requires input of the block height which needs to be within the range of (current - 250, current + 250) |
+|block height| Usually it is the current longest block size. In this SDK, many functions requires input of the block height which needs to be within the range of (current - 250, current + 250) impose expiry period for security reasons |
 
 ## Develop with the SDK
 <a name="devsdk"/>
