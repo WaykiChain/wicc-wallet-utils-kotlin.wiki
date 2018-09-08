@@ -34,7 +34,8 @@ For sample code, please refer to the [Project Unit Test Code](https://github.com
 Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/verification library, one must start one's Java application as follows:<br>
    `java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar`
 
-产生好交易的raw data($RAW_TX) 之后，在另外一个维基链节点程序中运行：`./coind -datadir=. submittx $RAW_TX`
+产生好交易的raw data($RAW_TX) 之后，在另外一个维基链节点程序中运行以下命令来提交交易到网络：<br> 
+`./coind -datadir=. submittx $RAW_TX`
 
 ## Build the project
 <a name="build"/>
