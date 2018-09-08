@@ -48,4 +48,3 @@ Because this SDK relies on a C++ library, you must build a release of this C++ l
 
  * [BitCoinJ Java Project](https://github.com/bitcoinj/bitcoinj)
  * [ECDSA Signing C++ Project](https://github.com/bitcoin-core/secp256k1)
- * [Binary Release](https://github.com/WaykiChain/wicc-wallet-utils/releases/download/1.0.0/wicc-wallet-utils-1.0.0.jar)
