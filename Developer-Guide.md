@@ -5,7 +5,7 @@
 [Build the project](#build)  
 [Reference Projects](#refproj)
 ## Introduction
-<a name="intro"/>This project was hailed as the need arises hugely for providing offline-signing of transactions by Java based software usually deployed in some backend system. Prior to that, only mobile-based local signing was made available to the open source community. In both ways, signing a transaction is done in a decentralized manner to ensure the best interest of the key holders. With the byte-code based Kotlin release that is native to Java application development, all sorts of Java based server applications can do the key generation and transaction signing freely without relying another node which owns the singing key before submitting the data to the network for final processing and packing into a block.
+<a name="intro"/>This project was hailed as the need arises hugely for providing offline-signing of transactions by Java based software usually deployed in some backend system. Prior to that, only mobile-based local signing was made available to the open source community. In both ways, signing a transaction is done in a decentralized manner to ensure the best interest of the key holders. With the byte-code based Kotlin release that is native to Java application development, all sorts of Java based server applications can do the key generation and transaction signing freely without relying on another node which owns the singing key before submitting the data to the network for final processing and packing into a block.
 
 ## Core Concepts
 <a name="corecon"/>
@@ -16,7 +16,7 @@
 |Public Key | a key in its binary form that corresponds to the private key and has a hash of 66 Hex String or 33 bytes|
 |WIF | Wallet Import Format, usually a private key encoded with a 52-char string with a head character of Y for testnet or P for mainnet |
 |Address | A 34-char string with a head character of w for testnet or W for mainnet is a representation of one's address for sending/receiving WICC coins/tokens or even invoking contracts. It can be mutually reversed with a 20-byte public-key hash value|
-|RegId| In WaykiChain's blockchain protocol, each key must be registered with the minder nodes in order to get a RegId (a combination of block height and index) before the key can do any value transfer. But a key can receive coin transfer before registering with the network|
+|RegId| In WaykiChain's blockchain protocol, each key must be registered with the miner nodes in order to get a RegId (a combination of block height and index) before the key can do any value transfer. But a key can receive coin transfer before registering with the network|
 |gas fees| In order to let miners add your transaction into a block, you need to provide with a certain amount of fees with the transaction. Usually it can be 0.0001 WICC coins. Only in a heavy and/or somewhat congested traffic, you might want to increase the gas fee to a higher value to prioritize your transactions amongst those of others|
 |block height| Usually it is the current longest block size. In this SDK, many functions requires input of the block height which needs to be within the range of (current - 250, current + 250) impose expiry period for security reasons |
 
