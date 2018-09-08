@@ -31,7 +31,7 @@ For application developers, E.g. Exchange backend developers, it can be quite tr
 
 For sample code, please refer to the [Project Unit Test Code](https://github.com/WaykiChain/wicc-wallet-utils/blob/master/src/test/kotlin/com/waykichain/wallet/TestWallet.kt)
 
-Because this JDK relies on a open-source C++ based secp256k1 ECDSA signing/verification library, one must start one's Java application as follows:<br>
+Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/verification library, one must start one's Java application as follows:<br>
    `java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar`
 
 ## Build the project
