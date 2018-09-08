@@ -33,7 +33,7 @@ Because this JDK relies on a open-source C++ based secp256k1 ECDSA signing/verif
 
 ## Build the project
 <a name="build"/>
-Usually application developers do *not* need to build the project for themselves since this repo. already hosts a binary release for your download. It is also encouraged for open-source community developers to raise issues or feature requests for further improvement of this SDK for betterment of wider community and use cases.
+Usually application developers do *not* need to build the project for themselves since this repo. already hosts a [binary release](https://github.com/WaykiChain/wicc-wallet-utils/releases/download/1.0.0/wicc-wallet-utils-1.0.0.jar) for your download. It is also encouraged for open-source community developers to raise issues or feature requests for further improvement of this SDK for betterment of wider community and use cases.
 <p>
 
 If you truly want to modify the SDK source code and build it locally for your own usage, you can use a Java/Kotlin IDE like Eclipse or IntelliJ for code editing and graldew for build: `./gradlew build`
