@@ -38,7 +38,8 @@ Usually application developers do *not* need to build the project for themselves
 [Binary Release](https://github.com/WaykiChain/wicc-wallet-utils/releases/download/1.0.0/wicc-wallet-utils-1.0.0.jar) for your download. It is also encouraged for open-source community developers to raise issues or feature requests for further improvement of this SDK for betterment of wider community and use cases.
 <p>
 
-If you truly want to modify the SDK source code and build it locally for your own usage, you can use a Java/Kotlin IDE like Eclipse or IntelliJ for code editing and graldew for build: `./gradlew build`
+If you truly want to modify the SDK source code and build it locally for your own usage, you can use a Java/Kotlin IDE like Eclipse or IntelliJ for code editing and graldew for build: <br>
+ `./gradlew build`
 
 Because this SDK relies on a C++ library, you must build a release of this C++ library for your environment that runs the Java application. Please refer to [ECDSA Signing C++ Project](https://github.com/bitcoin-core/secp256k1) to learn how to build for its binary release.
 
