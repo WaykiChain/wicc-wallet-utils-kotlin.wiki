@@ -17,13 +17,19 @@
 |WIF | Wallet Import Format, usually a private key encoded with a 52-char string with a head character of Y for testnet or P for mainnet |
 |Address | A 34-char string with a head character of w for testnet or W for mainnet is a representation of one's address for sending/receiving WICC coins/tokens or even invoking contracts. It can be mutually reversed with a 20-byte public-key hash value|
 |RegId| In WaykiChain's blockchain protocol, each key must be registered with the minder nodes in order to get a RegId (a combination of block height and index) before the key can do any value transfer. But a key can receive coin transfer before registering with the network|
+|gas fees| In order to let miners add your transaction into a block, you need to provide with a certain amount of fees with the transaction. Usually it can be 0.0001 WICC coins. Only in a heavy and/or somewhat congested traffic, you might want to increase the gas fee to a higher value to prioritize your transactions amongst those of others|
 
 ## Develop with the SDK
 <a name="devsdk"/>
-For application developers, E.g. Exchange backend developers, it can be quite tricky to code directly against the underlying WaykiChain protocols. Luckily with this release, Java application developers can load the SDK and do the following things:
+For application developers, E.g. Exchange backend developers, it can be quite tricky to code directly against the underlying WaykiChain protocols. Luckily with this release, Java application developers can load the SDK and do the following things at ease:
 
-  * creation of public-private key pairs and their corresponding addresses
-  * registering the keys with the WaykiChain miner nodes in order to get their RegIds
+  * generation of public-private key pairs and their corresponding addresses
+  * registering the keys with the WaykiChain miner nodes in order to get their RegIds (we also casually call it account registration or account activation) and it shall be only conducted after receiving a certain amount of coins
+  * transferring WICC coins to any target address
+  * invocation of some contract by its address (E.g. contract issued token transferring)
+
+In order to utilize the SDK, one must start one's Java application as follows:
+  `java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar`
 
 ## Build the project
 <a name="build"/>
