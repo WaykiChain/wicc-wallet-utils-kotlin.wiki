@@ -24,7 +24,7 @@
 <a name="devsdk"/>
 For application developers, E.g. Exchange backend developers, it can be quite tricky to code directly against the underlying WaykiChain protocols. Luckily with this release, Java application developers can load the SDK and do the following things at ease:
 
-  * generation of public-private key pairs and their corresponding addresses
+  * generation of private-public key pairs and their corresponding addresses
   * registering the keys with the WaykiChain miner nodes in order to get their RegIds (we also casually call it account registration or account activation) and it shall be only conducted after receiving a certain amount of coins
   * transferring WICC coins to any target address
   * invocation of some contract by its address (E.g. contract issued token transferring)
@@ -44,7 +44,7 @@ Usually application developers do *not* need to build the project for themselves
 [Binary Release](https://github.com/WaykiChain/wicc-wallet-utils/releases/download/1.0.0/wicc-wallet-utils-1.0.0.jar) for your download. It is also encouraged for open-source community developers to raise issues or feature requests for further improvement of this SDK for betterment of wider community and use cases.
 <p>
 
-If you truly want to modify the SDK source code and build it locally for your own usage, you can use a Java/Kotlin IDE like Eclipse or IntelliJ for code editing and graldew for build: <br>
+If you truly want to modify the SDK source code and build it locally for your own usage, you can use a Java/Kotlin IDE like Eclipse or IntelliJ for code editing and gradlew for build: <br>
  `./gradlew build`
 
 Because this SDK relies on a C++ library, you must build a release of this C++ library for your environment that runs the Java application. Please refer to [ECDSA Signing C++ Project](https://github.com/bitcoin-core/secp256k1) to learn how to build for its binary release.
