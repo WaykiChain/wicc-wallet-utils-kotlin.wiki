@@ -35,7 +35,7 @@ Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/veri
 ```shell
 java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar
 ```
-As to how to get this shared library for your environment, please refer to *Build the Project* for more information
+As to how to get this shared library for your environment, please refer to <a href="#build">Build the Project</a> for more information
 
 
 产生好交易的raw data($RAW_TX) 之后，在另外一个维基链节点程序中运行以下命令来提交交易到网络：<br> 
