@@ -32,10 +32,16 @@ For application developers, E.g. Exchange backend developers, it can be quite tr
 For sample code, please refer to the [Project Unit Test Code](https://github.com/WaykiChain/wicc-wallet-utils/blob/master/src/test/kotlin/com/waykichain/wallet/TestWallet.kt)
 
 Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/verification library, one must start one's Java application as follows:<br>
-   `java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar`
+```shell
+java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar
+```
+As to how to get this shared library for your environment, please refer to *Build the Project* for more information
+
 
 产生好交易的raw data($RAW_TX) 之后，在另外一个维基链节点程序中运行以下命令来提交交易到网络：<br> 
-`./coind -datadir=. submittx $RAW_TX`
+```
+./coind -datadir=. submittx $RAW_TX
+```
 
 ### Steps for a Typical Working Scenario
 #### Bootstrapping Stage
@@ -55,8 +61,10 @@ Usually application developers do *not* need to build the project for themselves
 [wicc-wallet-utils.1.0.0.jar](https://github.com/WaykiChain/wicc-wallet-utils/releases/download/1.0.0/wicc-wallet-utils-1.0.0.jar) for your download. It is also encouraged for open-source community developers to raise issues or feature requests for further improvement of this SDK for betterment of wider community and use cases.
 <p>
 
-If you truly want to modify the SDK source code and build it locally for your own usage, you can use a Java/Kotlin IDE like Eclipse or IntelliJ for code editing and gradlew for build: <br>
- `./gradlew build`
+If you truly want to modify the SDK source code and build it locally for your own usage, you can use a Java/Kotlin IDE like Eclipse or IntelliJ for code editing and gradlew for build:
+```
+./gradlew build
+```
 
 Because this SDK relies on a C++ library, you must build a release of this C++ library for your environment that runs the Java application. Please refer to [ECDSA Signing C++ Project](https://github.com/bitcoin-core/secp256k1) to learn how to build for its binary release.
 
