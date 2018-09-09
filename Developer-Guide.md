@@ -39,12 +39,12 @@ Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/veri
 
 ### Steps for a Typical Working Scenario
 #### Bootstrapping Stage
-1. Create a WICC key-pair and address for your *cold wallet*
+1. Create a WICC key-pair and address for your *cold wallet* or *offline wallet*
 1. Transfer a certain amount of WICC coins to the above address just created
-1. Register the Address with the network in order to get a RegId for the address
+1. Register the address with the network in order to get a RegId for the address
 
 #### Working Stage 
-1. Transfer a certain amount of WICC coins to the address just created above
+1. Transfer a certain amount of WICC coins to the address in your *cold wallet*
 1. Transfer some coins to any other target address
 1. Repeat any of the above two steps
 
