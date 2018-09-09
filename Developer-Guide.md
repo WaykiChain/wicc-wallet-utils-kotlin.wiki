@@ -71,5 +71,6 @@ Because this SDK relies on a C++ library, you must build a release of this C++ l
 ## Reference Projects 
 <a name="refproj"/>
 
+This project utilizes some source code from following projects:
  * [BitCoinJ Java Project](https://github.com/bitcoinj/bitcoinj)
  * [ECDSA Signing C++ Project](https://github.com/bitcoin-core/secp256k1)
