@@ -17,8 +17,8 @@
 |WIF | Wallet Import Format, usually a private key encoded with a 52-char string with a head character of Y for testnet or P for mainnet |
 |Address | A 34-char string with a head character of w for testnet or W for mainnet is a representation of one's address for sending/receiving WICC coins/tokens or even invoking contracts. It can be mutually reversed with a 20-byte public-key hash value|
 |RegId| In WaykiChain's implementation, each key must be registered with the miner nodes in order to get a RegId (a combination of block height and index) before the key can do any value transfer. But a key can receive coin transfer before registering with the network|
-|gas fees| In order to let miners add your transaction into a block, you need to provide with a certain amount of fees with the transaction. Usually it can be 0.0001 WICC coins. Only in a heavy and/or somewhat congested traffic, you might want to increase the gas fee to a higher value to prioritize your transactions amongst those of others|
-|block height| Usually it is the current longest block size. In this SDK, many functions requires input of the block height which needs to be within the range of (current - 250, current + 250) to impose an expiry period for security reasons |
+|gas fees| In order to let miners add your transaction into a block, you need to provide with a certain amount of fees with the transaction. Usually it can be 0.0001 WICC coins. Only in a heavy and/or somewhat congested traffic, you might want to increase the gas fees to a higher value to prioritize your transactions amongst those of others|
+|block height| Usually it is the current longest block size. In this SDK, many functions requires an input parameter of the block height which needs to be within the range of (current - 250, current + 250) to impose an expiry period for security reasons |
 
 ## Develop with the SDK
 <a name="devsdk"/>
@@ -36,6 +36,17 @@ Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/veri
 
 产生好交易的raw data($RAW_TX) 之后，在另外一个维基链节点程序中运行以下命令来提交交易到网络：<br> 
 `./coind -datadir=. submittx $RAW_TX`
+
+### Steps for a Typical Working Scenario
+#### Bootstrapping Stage
+1. Create a WICC key-pair and address for your *cold wallet*
+1. Transfer a certain amount of WICC coins to the above address just created
+1. Register the Address with the network in order to get a RegId for the address
+
+#### Working Stage 
+1. Transfer a certain amount of WICC coins to the address just created above
+1. Transfer some coins to any other target address
+1. Repeat any of the above two steps
 
 ## Build the project
 <a name="build"/>
