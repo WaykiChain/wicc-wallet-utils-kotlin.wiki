@@ -1,3 +1,4 @@
 ## Welcome to the wicc-wallet-utils wiki!
 
-* [[Developer Guide]]
+* English: [[Developer Guide]] 
+* Chinese: [[开发者指南]]
