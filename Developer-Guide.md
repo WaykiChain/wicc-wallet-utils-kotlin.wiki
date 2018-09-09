@@ -39,20 +39,20 @@ Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/veri
 
 ### Steps for a Typical Working Scenario
 #### Bootstrapping Stage
-1. Create a WICC key-pair and address for your *cold wallet* or *offline wallet*
+1. Create a WICC key-pair and address for your *cold* or *offline* wallet
 1. Transfer a certain amount of WICC coins to the above address just created
 1. Register the address with the network in order to get a RegId for the address
 
 #### Working Stage 
 1. Transfer a certain amount of WICC coins to the address in your *cold wallet*
 1. Transfer some coins to any other target address
-1. Repeat any of the above two steps
+1. Repeat any of the above two steps as your daily business requires
 
 ## Build the project
 <a name="build"/>
-Usually application developers do *not* need to build the project for themselves since this repo. already hosts a 
+Usually application developers do *not* need to build the project for themselves since this repo. already hosts a binary release of 
 
-[Binary Release](https://github.com/WaykiChain/wicc-wallet-utils/releases/download/1.0.0/wicc-wallet-utils-1.0.0.jar) for your download. It is also encouraged for open-source community developers to raise issues or feature requests for further improvement of this SDK for betterment of wider community and use cases.
+[wicc-wallet-utils.1.0.0.jar](https://github.com/WaykiChain/wicc-wallet-utils/releases/download/1.0.0/wicc-wallet-utils-1.0.0.jar) for your download. It is also encouraged for open-source community developers to raise issues or feature requests for further improvement of this SDK for betterment of wider community and use cases.
 <p>
 
 If you truly want to modify the SDK source code and build it locally for your own usage, you can use a Java/Kotlin IDE like Eclipse or IntelliJ for code editing and gradlew for build: <br>
