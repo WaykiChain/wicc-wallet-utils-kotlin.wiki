@@ -1,12 +1,20 @@
 ##### Table of Contents  
 [Introduction](#intro)  
 [Core Concepts](#corecon)  
-[Develop with the SDK](#devsdk)  
-[Build the project](#build)  
+[Develop your application with the SDK](#devsdk)  
+[Build the SDK project](#build)  
 [ToDo List](#todos)  
 [Reference Projects](#refproj)
 ## Introduction
-<a name="intro"/>This project was hailed as the need arises hugely for providing offline-signing of transactions by Java based software usually deployed in some backend system. Prior to that, only mobile-based local signing was made available to the open source community. In both ways, signing a transaction is done in a decentralized manner to ensure the best interest of the key holders. With the byte-code based Kotlin release that is native to Java application development, all sorts of Java based server applications can do the key generation and transaction signing freely without relying on another node which owns the singing key before submitting the data to the network for final processing and packing into a block.
+<a name="intro"/>
+There are basically two ways to interact with the WaykiChain network and have your transactions submitted and accepted: 
+
+  1. Deploy a WaykiChain node as your online wallet that internally creates and manages your wallet keys and addresses as well as submits your transactions via its JSON RPC interface for coin transfer or contract invocation etc. type of tasks 
+
+  1. Deploy a WaykiChain node only as your proxy to the WaykiChain network and also deploy an application that create keys and addresses separately in an environment that's disconnected from any network for safety reasons. Use the application to generate the so-called raw transaction data that's signed offline and can be safely transferred to the proxy (E.g. via QR code scan from another device) without getting any network attacks for the eventual network submission.
+
+
+This project was hailed as the need arises hugely for providing offline-signing of transactions by Java based software usually deployed in some backend system. Prior to that, only mobile-based local signing was made available to the open source community. In both ways, signing a transaction is done in a decentralized manner to ensure the best interest of the key holders. With the byte-code based Kotlin release that is native to Java application development, all sorts of Java based server applications can do the key generation and transaction signing freely without relying on another node which owns the singing key before submitting the data to the network for final processing and packing into a block.
 
 ## Core Concepts
 <a name="corecon"/>
@@ -21,9 +29,9 @@
 |gas fees| In order to let miners add your transaction into a block, you need to provide with a certain amount of fees with the transaction. Usually it can be 0.0001 WICC coins. Only in a heavy and/or somewhat congested traffic, you might want to increase the gas fees to a higher value to prioritize your transactions amongst those of others|
 |block height| Usually it is the current longest block size. In this SDK, many functions requires an input parameter of the block height which needs to be within the range of (current - 250, current + 250) to impose an expiry period for security reasons |
 
-## Develop with the SDK
+## Develop your application with the SDK
 <a name="devsdk"/>
-For application developers, E.g. Exchange backend developers, it can be quite tricky to code directly against the underlying WaykiChain protocols. Luckily with this release, Java application developers can load the SDK and do the following things at ease:
+For most application developers, E.g. Exchange backend developers, it can be quite tricky to code directly against the underlying WaykiChain protocols. Luckily with this release, Java application developers can load the SDK and do the following tasks at ease:
 
   * generation of private-public key pairs and their corresponding addresses
   * registering the keys with the WaykiChain miner nodes in order to get their RegIds (we also casually call it account registration or account activation) and it shall be only conducted after receiving a certain amount of coins
@@ -32,17 +40,17 @@ For application developers, E.g. Exchange backend developers, it can be quite tr
 
 For sample code, please refer to the [Project Unit Test Code](https://github.com/WaykiChain/wicc-wallet-utils/blob/master/src/test/kotlin/com/waykichain/wallet/TestWallet.kt)
 
-Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/verification library, one must start one's Java application as follows:<br>
+### Launch your application
+Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/verification library, you must first build a binary release of this C++ library for your environment where your Java application runs. Please refer to [ECDSA Signing C++ Project](https://github.com/bitcoin-core/secp256k1) to learn how to build for its binary release. After that, you can launch your Java application as follows:
 ```shell
 java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar
 ```
-As to how to get this shared library for your environment, please refer to <a href="#build">Build the Project</a> for more information
 
-After successfully generating raw data($RAW_TX)，one can submit it to the network via a WaykiChain node by running following command： 
+### Submit your raw transaction data
+After successfully generating raw transaction data($RAW_TX)，one can submit it to the network via a WaykiChain light node by running the following command： 
 ```
 ./coind -datadir=. submittx $RAW_TX
 ```
-
 ### Steps for a Typical Working Scenario
 #### Bootstrapping Stage
 1. Create a WICC key-pair and address for your *cold* or *offline* wallet
@@ -54,7 +62,7 @@ After successfully generating raw data($RAW_TX)，one can submit it to the netwo
 1. Transfer some coins to any other target address
 1. Repeat any of the above two steps as your daily business requires
 
-## Build the project
+## Build the SDK project
 <a name="build"/>
 Usually application developers do *not* need to build the project for themselves since this repo. already hosts a binary release of 
 
@@ -65,8 +73,6 @@ If you truly want to modify the SDK source code and build it locally for your ow
 ```
 ./gradlew build
 ```
-
-Because this SDK relies on a C++ library, you must build a release of this C++ library for your environment that runs the Java application. Please refer to [ECDSA Signing C++ Project](https://github.com/bitcoin-core/secp256k1) to learn how to build for its binary release.
 
 ## ToDo List 
 <a name="todos"/>
