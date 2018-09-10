@@ -38,7 +38,7 @@ For most application developers, E.g. Exchange backend developers, it can be qui
   * transferring WICC coins to any target address
   * invocation of some contract by its address (E.g. contract issued token transferring)
 
-For sample code, please refer to the [Project Unit Test Code](https://github.com/WaykiChain/wicc-wallet-utils/blob/master/src/test/kotlin/com/waykichain/wallet/TestWallet.kt)
+The outcome of the above function calls will all be raw transaction data in a form of string that's human readable. For sample code, please refer to the [Project Unit Test Code](https://github.com/WaykiChain/wicc-wallet-utils/blob/master/src/test/kotlin/com/waykichain/wallet/TestWallet.kt)
 
 ### Launch your application
 Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/verification library, you must first build a binary release of this C++ library for your environment where your Java application runs. Please refer to [ECDSA Signing C++ Project](https://github.com/bitcoin-core/secp256k1) to learn how to build for its binary release. After that, you can launch your Java application as follows:
