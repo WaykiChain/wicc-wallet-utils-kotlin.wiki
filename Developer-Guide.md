@@ -43,8 +43,10 @@ All the outcomes of the above function calls are raw transaction data (alpha-num
 ### Launch your application
 Because this JDK relies on an open-source C++ based secp256k1 ECDSA signing/verification library, you must first build a binary release of this C++ library for your environment where your Java application runs. Please refer to [ECDSA Signing C++ Project](https://github.com/bitcoin-core/secp256k1) to learn how to build for its binary release. After that, you can launch your Java application as follows:
 ```shell
-java -Djava.library.path=$LIBS_DIR/libsecp256k1.so -jar $YOUR_APP.jar
+java -Djava.library.path=$LIBS_DIR -jar $YOUR_APP.jar
 ```
+
+P.S. $LISB_DIR is the path to the directory that contains "libsecp256k1.so" for Linux or "libsecp256k1.dylib" for MAC OSX.
 
 ### Submit your raw transaction data
 After successfully generating raw transaction data($RAW_TX)，one can submit it to the network via a WaykiChain light node by running the following command： 
